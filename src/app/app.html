@@ -1,0 +1,232 @@
+<div class="site-shell">
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Anish Bhowmik home">
+      <span class="brand-mark">AB</span>
+      <span>anish.dev</span>
+    </a>
+    <button class="menu-button" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" [class.open]="menuOpen()">
+      <a href="#about" (click)="closeMenu()">About</a>
+      <a href="#skills" (click)="closeMenu()">Skills</a>
+      <a href="#experience" (click)="closeMenu()">Experience</a>
+      <a href="#projects" (click)="closeMenu()">Projects</a>
+      <a href="#education" (click)="closeMenu()">Education</a>
+      <a class="nav-contact" href="#contact" (click)="closeMenu()">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> Available for opportunities</p>
+        <h1>Hi, I'm <span>Anish Bhowmik.</span></h1>
+        <p class="hero-role">Computer Science Engineer <span>&amp;</span> AI/ML Enthusiast</p>
+        <p class="hero-description">
+          I build practical software solutions with Java, Python, and modern web technologies.
+          Currently pursuing B.Tech in CSE (AI &amp; ML).
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">View my work <span>↗</span></a>
+          <a class="button secondary" href="mailto:anishbhowmik.official2003@gmail.com">Get in touch</a>
+        </div>
+      </div>
+      <aside class="profile-card" aria-label="Profile summary">
+        <div class="portrait-wrap">
+          <img src="/images/anish-portrait.jpg" alt="Portrait of Anish Bhowmik" />
+          <span class="portrait-tag">B.Tech · 2026</span>
+        </div>
+        <div class="profile-meta">
+          <div><span>CGPA</span><strong>8.32</strong></div>
+          <div><span>Location</span><strong>Kolkata</strong></div>
+          <div><span>Focus</span><strong>AI / ML</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <p>01 / About</p>
+        <h2>Building with curiosity<br />and purpose.</h2>
+      </div>
+      <div class="about-grid">
+        <p>I am a Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning at Narula Institute of Technology. I enjoy turning theoretical concepts into functional projects and solving problems through code.</p>
+        <p>My experience spans machine learning, Python game development, enterprise SAP environments, RPA, cybersecurity, and generative AI. I am focused on continuous learning and developing reliable, thoughtful technology.</p>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="section-heading">
+        <p>02 / Skills</p>
+        <h2>Technical toolkit.</h2>
+      </div>
+      <div class="toolkit-wrap">
+        <div class="toolkit-status">
+          <span><i></i> Technology stack</span>
+          <b>8 core tools</b>
+        </div>
+        <div class="skills-grid">
+          @for (skill of skills; track skill.name) {
+            <article class="skill-card">
+              <div class="skill-card-top">
+                <span class="skill-icon">{{ skill.icon }}</span>
+                <span class="skill-number">0{{ $index + 1 }}</span>
+              </div>
+              <div class="skill-meta">
+                <strong>{{ skill.name }}</strong>
+                <small>{{ skill.category }}</small>
+              </div>
+              <div class="skill-progress" aria-label="{{ skill.name }} proficiency {{ skill.level }} percent">
+                <span [style.width.%]="skill.level"></span>
+              </div>
+            </article>
+          }
+        </div>
+        <div class="skill-list">
+          <span>Data Structures &amp; Algorithms</span>
+          <span>Object-Oriented Programming</span>
+          <span>DBMS</span>
+          <span>Operating Systems</span>
+          <span>Computer Networks</span>
+          <span>Problem-Solving</span>
+          <span>Debugging</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="section-heading">
+        <p>03 / Experience</p>
+        <h2>Where I've applied my skills.</h2>
+      </div>
+      <article class="experience-card">
+        <div class="experience-main">
+          <div class="company-logo">A</div>
+          <div>
+            <p class="experience-period">Summer 2025</p>
+            <h3>Summer Intern - SAP</h3>
+            <h4>Accenture</h4>
+          </div>
+        </div>
+        <div class="experience-details">
+          <p>Completed 40 hours of structured training across Generative AI, Cybersecurity, Blue Prism RPA, and SAP technologies.</p>
+          <ul>
+            <li>Contributed to a live project involving RISE with SAP.</li>
+            <li>Gained practical exposure to enterprise application environments.</li>
+            <li>Built understanding of system reliability and operational workflows.</li>
+          </ul>
+          <div class="tags"><span>SAP</span><span>RISE with SAP</span><span>RPA</span><span>Cybersecurity</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-heading">
+        <p>04 / Projects</p>
+        <h2>Selected work.</h2>
+      </div>
+      <div class="projects-grid">
+        @for (project of projects; track project.title) {
+          <article class="project-card">
+            <div class="project-top">
+              <span>{{ project.number }}</span>
+              <span class="project-category">{{ project.category }}</span>
+            </div>
+            <div class="project-visual">
+              @if (project.number === '01') {
+                <div class="data-visual"><span></span><span></span><span></span><span></span><span></span></div>
+              } @else {
+                <div class="game-visual">
+                  <span class="ship">▲</span>
+                  <span class="enemy enemy-a">◆</span>
+                  <span class="enemy enemy-b">◆</span>
+                  <span class="enemy enemy-c">◆</span>
+                </div>
+              }
+            </div>
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+            <div class="tags">
+              @for (tag of project.tags; track tag) {
+                <span>{{ tag }}</span>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="section-heading">
+        <p>05 / Education</p>
+        <h2>Academic journey.</h2>
+      </div>
+      <div class="education-list">
+        @for (item of education; track item.degree) {
+          <article class="education-row">
+            <time>{{ item.period }}</time>
+            <div>
+              <h3>{{ item.institution }}</h3>
+              <p>{{ item.degree }} · {{ item.location }}</p>
+            </div>
+            <strong>{{ item.result }}</strong>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="section certifications">
+      <div class="section-heading">
+        <p>06 / Certifications</p>
+        <h2>Validated skills.</h2>
+      </div>
+      <div class="toolkit-wrap cert-wrap">
+        <div class="toolkit-status">
+          <span><i></i> Verified credentials</span>
+          <b>2 certifications</b>
+        </div>
+        <div class="skills-grid cert-grid">
+          <article class="skill-card cert-card">
+            <div class="skill-card-top">
+              <span class="skill-icon">JR</span>
+              <span class="cert-number">01</span>
+            </div>
+            <div class="skill-meta">
+              <strong>Java (Basic)</strong>
+              <small>HackerRank</small>
+            </div>
+            <div class="skill-progress" aria-label="Java certification verified"><span style="width: 100%"></span></div>
+          </article>
+          <article class="skill-card cert-card">
+            <div class="skill-card-top">
+              <span class="skill-icon">SQL</span>
+              <span class="cert-number">02</span>
+            </div>
+            <div class="skill-meta">
+              <strong>SQL (Advanced)</strong>
+              <small>HackerRank</small>
+            </div>
+            <div class="skill-progress" aria-label="SQL certification verified"><span style="width: 100%"></span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <p>07 / Contact</p>
+      <h2>Let's build something meaningful.</h2>
+      <a href="mailto:anishbhowmik.official2003@gmail.com">anishbhowmik.official2003&#64;gmail.com</a>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/anish-bhowmik-667953257/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href="https://github.com/Anishbhowmick2" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a href="tel:+918918075863">+91 89180 75863</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Anish Bhowmik</span>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+</div>

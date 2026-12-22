@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root {
+  --ink: #101722;
+  --muted: #687181;
+  --paper: #f6f7f9;
+  --line: #dde1e7;
+  --blue: #3157d5;
+  --blue-dark: #2444af;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: #f8fbff;
+  background-color: #0d1b3d;
+  background-image:
+    linear-gradient(rgba(140, 174, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 174, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 12% 12%, rgba(64, 115, 222, 0.72), transparent 24rem),
+    radial-gradient(circle at 88% 28%, rgba(116, 82, 194, 0.52), transparent 21rem),
+    linear-gradient(135deg, #101e42 0%, #16295a 48%, #0b1632 100%);
+  background-size: 44px 44px, 44px 44px, auto, auto, auto;
+  background-attachment: fixed;
+  font-family: 'DM Sans', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, a { font: inherit; }
+a { color: inherit; text-decoration: none; }
